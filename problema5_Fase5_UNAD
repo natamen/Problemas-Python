@@ -1,0 +1,30 @@
+# Nombre: Angie Nathalia Meneses Riaño
+# Grupo: Grupo 552
+# Programa: Ingeniería de Sistemas
+# Universidad: UNAD — Fase 5 Evaluación Final
+# Problema 5: Seguimiento de horas laborales de empleados
+
+def calcular_jornada(horas_semanales):
+    if horas_semanales > 40:
+        return "Sobretiempo"
+    else:
+        return "Horario estándar"
+
+def main():
+    registros = [
+        ["Carlos", 8, 9, 8, 8, 9],
+        ["Elena", 7, 8, 7, 7, 8],
+        ["Pedro", 8, 8, 8, 8, 8],
+        ["Sofía", 6, 7, 6, 7, 6]
+    ]
+    
+    print("=== INFORME DE HORAS LABORALES ===")
+    
+    for persona in registros:
+        nombre = persona[0]
+        horas = persona[1:]
+        total = sum(horas)
+        clasificacion = calcular_jornada(total)
+        print(nombre, ":", total, "horas —", clasificacion)
+
+main()
